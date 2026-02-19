@@ -1,0 +1,163 @@
+let orders = [];
+
+
+
+let restaurant = document.get ElementById('restaurant').value;
+
+let items = document.getEleme ntById('items').value;
+
+let paid = document.getElemen tById('paid').checked;
+
+let distance = document.getEl ementById('distance').value
+
+if (restaurant === '') {
+
+alert('Restaurant name likho!');
+
+return;
+
+}
+
+let newOrder = {
+
+id: Date.now(),
+
+restaurant: restaurant,
+
+items: items,
+
+paid: paid,
+
+distance:
+
+parseFloat(distance) };
+orders.push(newOrder);
+
+ document.getElementBy Id('restaurant').value = '';
+
+document.getElemen tById('items').value = '1';
+
+document.getElement ById('paid').checked = false;
+
+document.getElementB yId('distance').value = '0';
+
+ displayOrders();
+
+ showMessage(' gaya!');
+  
+
+ function assignDelivery() 
+
+let unpaidOrders = orders.filter(order => order.paid === false);
+
+// Check karo koi unpaid order hai ki nahi 0) { if (unpaidOrders.length ===
+
+showMessage('X No order available koi unnaid order
+showMessage('X No order available koi unpaid order nahi hai');
+
+return;
+
+}
+
+// Sabse kam distance wala
+
+order dhundho
+
+let nearest =
+
+unpaidOrders[0];
+
+for (let i = 1; i <
+
+unpaidOrders.length; i++) {
+
+if
+
+(unpaidOrders[i].distance <
+
+nearest.distance) {
+
+nearest =
+
+unpaidOrders[i];
+
+}
+
+showMessage( Delivery
+
+assign: ${nearest.restaurant} ($ {nearest.distance} km)`);
+
+}
+
+// Orders display karne ka function
+
+function displayOrders() {
+
+let ordersList = document.get
+
+ElementById('ordersList');
+
+ordersList.innerHTML =
+
+''; // Pehle se dikh rahe orders
+
+hatao// Har order ke liye HTML banao
+
+for (let i = 0; i < orders.length; i++) { let order = orders[i];
+
+// Order ka div banao
+
+let orderDiv = document.createElement('div'); orderDiv.className =
+
+`order-item ${order.paid ?
+
+'paid': 'unpaid'}`;
+
+// Order details orderDiv.innerHTML =
+
+<p><strong>$
+
+{order.restaurant}</strong> ${order.items} items $
+
+{order.distance} km</p>
+
+<p>${order.paid ? '✓
+
+PAID':
+
+UNPAID'}</p>
+
+ordersList.appendChild(orderDiv); }
+
+// Agar koi order nahi hai to message dikhao
+
+if (orders.length === 0) { ordersList.innerHTML = '<p>Abhi koi order nahi hai</p>'; }
+
+}
+// Message show karne ka function function showMessage(msg) {
+
++
+
+let messageDiv = document.get ElementById('message');
+
+X
+
+O
+
+messageDiv.innerHTML = msg;
+
+messageDiv.className =
+
+'message';
+
+// 3 second baad message hide
+
+karo
+
+setTimeout(() => {
+
+messageDiv.innerHTML
+
+}, 3000);
+
+}
